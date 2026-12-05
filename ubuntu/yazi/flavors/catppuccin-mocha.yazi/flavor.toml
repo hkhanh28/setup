@@ -1,0 +1,39 @@
+[flavor]
+name        = "hermes-luxury-mocha"
+version     = "1.0.0"
+description = "Hermes Orange & Champagne Luxury Theme for Yazi"
+
+[manager]
+# Thư mục hiện hành (đường dẫn phía trên cùng) - Màu vàng cát ấm áp
+cwd = { fg = "#f5e0dc" }
+
+# Thu muc va File thong thuong
+# Thư mục chính: Màu Cam chuẩn hiệu Hermes, in đậm siêu nổi bật và cao cấp
+directory   = { fg = "#F37021", bold = true }
+# File thông thường: Màu Trắng ngọc trai mềm mại, dịu mắt, dễ đọc
+file        = { fg = "#f1f1f1" }
+# File liên kết (Symlink): Màu Xanh Cyan nhạt sang trọng
+symlink     = { fg = "#94e2d5" }
+# File lỗi/gãy link: Màu Đỏ rượu sâu thẳm kèm gạch chân báo hiệu nguy hiểm
+broken      = { fg = "#f38ba8", underline = true }
+
+# Cac loai file dac biet
+# File thực thi/Code chạy được: Màu Vàng Champagne thời thượng
+executable  = { fg = "#F37021", bold = true }
+# File chỉ đọc (Read-only): Màu Đỏ hồng trầm lắng
+readonly    = { fg = "#eba0ac" }
+
+# Trang thai lua chon file
+# Khi bạn rê chuột/con trỏ qua file ở khung xem trước
+preview_hovered = { underline = true }
+# Thanh chọn hiện tại: Nền Xám Carbon trầm, chữ Cam Hermes bừng sáng, in đậm cực pro
+current_hovered = { fg = "#F37021", bg = "#313244", bold = true }
+# Thanh chọn khi bị mờ (Blended): Giữ tông Xám dịu nhẹ để không bị rối mắt
+current_blended = { fg = "#cdd6f4", bg = "#313244" }
+
+# Thanh trang thai ben phai
+# Tab đang hoạt động: Nền Cam Hermes rực rỡ, chữ Đen Charcoal tương phản tuyệt đối
+tab_active   = { fg = "#11111b", bg = "#F37021", bold = true }
+# Tab đang ẩn phía sau: Nền Xám tối mờ, chữ Trắng xám sang trọng
+tab_inactive = { fg = "#a6adc8", bg = "#181825" }
+

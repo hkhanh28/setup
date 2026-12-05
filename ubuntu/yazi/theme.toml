@@ -1,0 +1,72 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+# ==========================================================
+#  Directories = baby blue (stand out by brightness, not hue).
+#  Files       = coloured by TYPE via extension globs.
+#  There is deliberately NO `is = "exec"` rule: on /mnt/<drive>
+#  WSL mounts every file is 0777, so an exec rule repaints the
+#  entire listing one colour. Extensions are the honest signal.
+# ==========================================================
+
+[mgr]
+cwd = { fg = "#89CFF0", bold = true }
+
+find_keyword  = { fg = "#11111B", bg = "#89CFF0", bold = true }
+find_position = { fg = "#89CFF0", bg = "reset", bold = true, italic = true }
+
+symlink_target = { fg = "#8A8A8A", italic = true }
+
+marker_copied   = { fg = "#8FD46A", bg = "reset" }
+marker_cut      = { fg = "#FF5F5F", bg = "reset" }
+marker_marked   = { fg = "#B48EE8", bg = "reset" }
+marker_selected = { fg = "#89CFF0", bg = "reset" }
+
+count_copied   = { fg = "#11111B", bg = "#8FD46A" }
+count_cut      = { fg = "#11111B", bg = "#FF5F5F" }
+count_selected = { fg = "#11111B", bg = "#89CFF0" }
+
+border_symbol = "│"
+border_style  = { fg = "#3F444E" }
+
+[tabs]
+active   = { fg = "#11111B", bg = "#89CFF0", bold = true }
+inactive = { fg = "#A6ADC8", bg = "#181825" }
+
+[indicator]
+parent  = { bg = "#1E1E2E" }
+current = { fg = "#FFFFFF", bg = "#313244", bold = true }
+preview = { underline = true }
+
+[mode]
+normal_main = { fg = "#11111B", bg = "#89CFF0", bold = true }
+normal_alt  = { fg = "#89CFF0", bg = "#313244" }
+select_main = { fg = "#11111B", bg = "#89CFF0", bold = true }
+select_alt  = { fg = "#89CFF0", bg = "#313244" }
+unset_main  = { fg = "#11111B", bg = "#FF5F5F", bold = true }
+unset_alt   = { fg = "#FF5F5F", bg = "#313244" }
+
+[filetype]
+# First match wins. Directories are BABY BLUE and bold; files carry one of five
+# hues by extension. No `is = "exec"` rule exists on purpose: on /mnt/<drive>
+# WSL mounts every file is 0777, so an exec rule repaints the whole listing.
+rules = [
+	{ url = "*",  is = "orphan", fg = "#FF5F5F", underline = true },
+	{ url = "*",  is = "dummy",  fg = "#FF5F5F", underline = true },
+	{ url = "*/", is = "dummy",  fg = "#FF5F5F", underline = true },
+	{ mime = "vfs/{absent,stale}", fg = "#6C7086" },
+
+	{ url = "*", is = "link", fg = "#8A8A8A", italic = true },
+
+	# Media - images, video, audio share one hue
+	{ url = "*.{jpg,jpeg,png,gif,bmp,webp,avif,svg,ico,tif,tiff,heic,psd,xcf,mp4,mkv,avi,mov,webm,flv,wmv,m4v,mpg,mpeg,mp3,flac,wav,ogg,opus,m4a,aac,wma}", fg = "#B48EE8" },
+	# Archive
+	{ url = "*.{zip,rar,7z,tar,gz,xz,zst,bz2,lz,lzma,cab,iso,deb,rpm,pkg,dmg}", fg = "#E07070" },
+	# Documents and plain text
+	{ url = "*.{pdf,doc,docx,odt,rtf,xls,xlsx,ods,ppt,pptx,odp,epub,mobi,djvu,md,markdown,txt,rst,adoc,org,log,nfo}", fg = "#6FA8DC" },
+	# Code
+	{ url = "*.{c,h,cpp,cc,cxx,hpp,rs,go,py,pyw,js,mjs,cjs,ts,tsx,jsx,java,kt,rb,php,lua,pl,swift,scala,hs,ml,ex,exs,dart,zig,v,sv,vhd,asm,s,sh,bash,zsh,fish,ps1,bat,cmd}", fg = "#8FD46A" },
+	# Config / data
+	{ url = "*.{json,yaml,yml,toml,ini,cfg,conf,xml,csv,tsv,env,lock,properties,plist,sql,db,sqlite}", fg = "#E0A458" },
+
+	{ url = "*",  fg = "#89CFF0", bold = true },
+	{ url = "*",  fg = "#D0D0D0" },
+]
